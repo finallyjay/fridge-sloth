@@ -68,8 +68,8 @@ def test_init_needs_a_dsn(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(tracing, "enabled", False)
     assert tracing.init() is True
     assert tracing.enabled is True
-    assert calls[0]["send_default_pii"] is False
-    assert calls[0]["include_local_variables"] is False
+    assert calls[0]["data_collection"]["user_info"] is False
+    assert calls[0]["data_collection"]["stack_frame_variables"] is False
 
 
 def test_scan_sends_metadata_but_never_the_photo_or_prompts(
@@ -115,8 +115,7 @@ def test_error_events_never_carry_the_photo_or_prompts(monkeypatch: pytest.Monke
     sentry_sdk.init(
         dsn="https://public@example.com/1",
         traces_sample_rate=1.0,
-        send_default_pii=False,
-        include_local_variables=False,
+        data_collection={"user_info": False, "stack_frame_variables": False},
         transport=capture,
     )
     monkeypatch.setattr(tracing, "enabled", True)
