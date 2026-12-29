@@ -38,6 +38,11 @@ jobs:
       - name: Mypy
         run: mypy server.py tracing.py scripts tests
 
+      # Covers the generic hooks and the pinned hook versions, which the steps
+      # above do not run.
+      - name: Pre-commit hooks
+        run: pre-commit run --all-files --show-diff-on-failure
+
   test:
     runs-on: ubuntu-latest
     steps:
